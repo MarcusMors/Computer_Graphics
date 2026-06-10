@@ -1,0 +1,24 @@
+cmake_minimum_required(VERSION 3.12)
+
+# set the project name and version
+project(Project_00 VERSION 1.0.0)
+
+# specify the C++ standard
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
+
+# configure a header file to pass some of the CMake settings to the source code
+# configure_file(Project_00Config.h.in Project_00config.h)
+
+
+add_executable(Project_00 main.cpp glad.c)
+# Since the configured file will be written into the binary tree, we must add that directory to the list of paths to search for include files.
+# add the binary tree to the search path for include files
+# so that we will find TutorialConfig.h
+# target_include_directories(
+#     Project_00 PUBLIC
+#     "PROJECT_BINARY_DIR"
+#     )
+
+target_include_directories(Project_00 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(Project_00 glfw)

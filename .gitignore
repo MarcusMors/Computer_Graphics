@@ -1,5 +1,7 @@
 glfw-master/*
 !glfw-master/OwnProjects/
+!glfw-master/deps/linmath.h
+!glfw-master/deps/glad/
 
 # Ignore external toolchains and libraries (they are large and can be downloaded separately)
 Cmake/
